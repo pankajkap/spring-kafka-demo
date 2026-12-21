@@ -15,11 +15,7 @@ import java.util.concurrent.TimeUnit;
 @SpringBootTest
 @DirtiesContext
 @EmbeddedKafka(
-        kraft = true,
         brokerProperties = {
-                "security.protocol=PLAINTEXT",
-                "listener=PLAINTEXT://localhost:9099",
-                "port=9099",
                 "auto.create.topics.enable=true"
         },
         topics = {

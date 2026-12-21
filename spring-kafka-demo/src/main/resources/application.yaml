@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: spring-kafka-demo
+  kafka:
+    bootstrap-servers: "localhost:9092"
+    consumer:
+      group-id: "demo-consumer-group"
+    template:
+      observation-enabled: true
+    listener:
+      observation-enabled: true
+
+application:
+  kafka:
+    topic:
+      name: quickstart-events
+    scheduled-producer:
+      enabled: true
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"

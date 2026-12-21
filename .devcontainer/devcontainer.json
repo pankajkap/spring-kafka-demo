@@ -1,0 +1,50 @@
+{
+  "name": "kafka-demo",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/kafka-demo",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "27",
+      "jdkDistro": "tem",
+      "installGradle": true,
+      "gradleVersion": "9.9.4"
+    }
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "forwardPorts": [8080, 8081, 8082, 3000, 4317, 4318, 9092],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot App"
+    },
+    "8081": {
+      "label": "Kafbat UI"
+    },
+    "8082": {
+      "label": "Schema Registry"
+    },
+    "3000": {
+      "label": "Grafana UI (LGTM)"
+    },
+    "4317": {
+      "label": "OTLP gRPC"
+    },
+    "4318": {
+      "label": "OTLP HTTP"
+    },
+    "9092": {
+      "label": "Kafka Broker"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-gradle",
+        "vmware.vscode-boot-dev-pack",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}

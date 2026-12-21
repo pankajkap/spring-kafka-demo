@@ -1,0 +1,28 @@
+spring:
+  kafka:
+    bootstrap-servers: "${spring.embedded.kafka.brokers}"
+    consumer:
+      auto-offset-reset: earliest
+      group-id: "demo-consumer-group"
+
+application:
+  kafka:
+    topic:
+      name: quickstart-events
+    scheduled-producer:
+      enabled: false
+
+management:
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          enabled: false
+    logging:
+      export:
+        otlp:
+          enabled: false
+  otlp:
+    metrics:
+      export:
+        enabled: false
