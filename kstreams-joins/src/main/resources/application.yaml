@@ -1,0 +1,81 @@
+server:
+  port: 8094
+
+spring:
+  application:
+    name: kstreams-joins
+  cloud:
+    function:
+      definition: innerJoinOrderPayment;leftJoinOrderPayment;outerJoinOrderPayment;joinOrderWithCustomer;joinOrderItemWithProduct
+    stream:
+      bindings:
+        innerJoinOrderPayment-in-0:
+          destination: orders
+        innerJoinOrderPayment-in-1:
+          destination: payments
+        innerJoinOrderPayment-out-0:
+          destination: order-payment-join-inner
+        leftJoinOrderPayment-in-0:
+          destination: orders
+        leftJoinOrderPayment-in-1:
+          destination: payments
+        leftJoinOrderPayment-out-0:
+          destination: order-payment-join-left
+        outerJoinOrderPayment-in-0:
+          destination: orders
+        outerJoinOrderPayment-in-1:
+          destination: payments
+        outerJoinOrderPayment-out-0:
+          destination: order-payment-join-outer
+        joinOrderWithCustomer-in-0:
+          destination: orders
+        joinOrderWithCustomer-in-1:
+          destination: customers
+        joinOrderWithCustomer-out-0:
+          destination: enriched-orders
+        joinOrderItemWithProduct-in-0:
+          destination: order-line-items
+        joinOrderItemWithProduct-in-1:
+          destination: products
+        joinOrderItemWithProduct-out-0:
+          destination: enriched-order-items
+      kafka:
+        streams:
+          binder:
+            brokers: "${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+            application-id: kstreams-joins
+            deserialization-exception-handler: logAndContinue
+            configuration:
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+              schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8082}"
+              commit.interval.ms: 1000
+            functions:
+              innerJoinOrderPayment:
+                application-id: kstreams-joins-inner
+              leftJoinOrderPayment:
+                application-id: kstreams-joins-left
+              outerJoinOrderPayment:
+                application-id: kstreams-joins-outer
+              joinOrderWithCustomer:
+                application-id: kstreams-joins-customer
+              joinOrderItemWithProduct:
+                application-id: kstreams-joins-product
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"
