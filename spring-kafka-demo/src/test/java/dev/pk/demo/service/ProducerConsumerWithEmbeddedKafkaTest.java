@@ -12,6 +12,9 @@ import org.springframework.test.annotation.DirtiesContext;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Integration test verifying end-to-end message production and consumption with an embedded Kafka broker.
+ */
 @SpringBootTest
 @DirtiesContext
 @EmbeddedKafka(
@@ -37,6 +40,11 @@ class ProducerConsumerWithEmbeddedKafkaTest {
     @Value("${application.kafka.topic.name}")
     String topicName;
 
+    /**
+     * Sends a message through {@link KafkaProducer} and asserts that {@link KafkaConsumer} receives it.
+     *
+     * @throws InterruptedException if interrupted while waiting for message consumption
+     */
     @Test
     void testProducerConsumer() throws InterruptedException {
         String key = "key1";
