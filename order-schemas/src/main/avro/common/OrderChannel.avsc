@@ -1,0 +1,12 @@
+{
+  "type": "enum",
+  "name": "OrderChannel",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Channel through which the order was submitted.",
+  "symbols": [
+    "WEB",
+    "MOBILE",
+    "API",
+    "POS"
+  ]
+}

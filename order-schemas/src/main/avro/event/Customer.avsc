@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "Customer",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Customer reference record keyed by customerId for KStream-KTable joins.",
+  "fields": [
+    { "name": "customerId", "type": "string" },
+    { "name": "fullName", "type": "string" },
+    { "name": "email", "type": "string" },
+    { "name": "tier", "type": "CustomerTier" },
+    { "name": "region", "type": "string" },
+    { "name": "active", "type": "boolean", "default": true },
+    {
+      "name": "updatedAt",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    }
+  ]
+}

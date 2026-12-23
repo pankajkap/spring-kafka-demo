@@ -1,0 +1,28 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Payment lifecycle event keyed by orderId for direct KStream-KStream joins with Order.",
+  "fields": [
+    { "name": "paymentId", "type": "string", "doc": "Unique payment identifier (UUID)." },
+    { "name": "orderId", "type": "string", "doc": "Associated order identifier." },
+    {
+      "name": "amount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    { "name": "method", "type": "PaymentMethod" },
+    { "name": "status", "type": "PaymentStatus" },
+    { "name": "failureReason", "type": ["null", "string"], "default": null },
+    {
+      "name": "eventTime",
+      "type": { "type": "long", "logicalType": "timestamp-millis" },
+      "doc": "Event-time timestamp of the payment event."
+    }
+  ]
+}

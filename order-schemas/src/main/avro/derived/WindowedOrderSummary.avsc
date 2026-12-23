@@ -1,0 +1,39 @@
+{
+  "type": "record",
+  "name": "WindowedOrderSummary",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Aggregated order metrics emitted by Tumbling, Hopping, Sliding, and Session windows.",
+  "fields": [
+    { "name": "key", "type": "string", "doc": "Grouping key (e.g. customerId, category, or channel)." },
+    { "name": "windowType", "type": "string", "doc": "TUMBLING, HOPPING, SLIDING, or SESSION." },
+    {
+      "name": "windowStart",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    },
+    {
+      "name": "windowEnd",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    },
+    { "name": "orderCount", "type": "long", "default": 0 },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    {
+      "name": "totalRevenue",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 16,
+        "scale": 2
+      }
+    },
+    {
+      "name": "averageOrderValue",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "isFinal", "type": "boolean", "default": false, "doc": "True when emitted after window close via suppress()." }
+  ]
+}

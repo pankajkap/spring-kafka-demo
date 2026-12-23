@@ -1,0 +1,47 @@
+{
+  "type": "record",
+  "name": "OrderPaymentJoinResult",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Output of windowed KStream-KStream joins (INNER, LEFT, OUTER) between Order and PaymentEvent.",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "joinType", "type": "string", "doc": "INNER, LEFT, or OUTER." },
+    { "name": "orderStatus", "type": ["null", "OrderStatus"], "default": null },
+    {
+      "name": "orderAmount",
+      "type": [
+        "null",
+        {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 12,
+          "scale": 2
+        }
+      ],
+      "default": null
+    },
+    { "name": "paymentId", "type": ["null", "string"], "default": null },
+    { "name": "paymentStatus", "type": ["null", "PaymentStatus"], "default": null },
+    {
+      "name": "paymentAmount",
+      "type": [
+        "null",
+        {
+          "type": "bytes",
+          "logicalType": "decimal",
+          "precision": 12,
+          "scale": 2
+        }
+      ],
+      "default": null
+    },
+    { "name": "paymentMethod", "type": ["null", "PaymentMethod"], "default": null },
+    { "name": "failureReason", "type": ["null", "string"], "default": null },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    { "name": "amountMatched", "type": "boolean", "default": false },
+    {
+      "name": "evaluatedAt",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    }
+  ]
+}

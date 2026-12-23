@@ -1,0 +1,13 @@
+{
+  "type": "enum",
+  "name": "PaymentStatus",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Lifecycle status of a payment event.",
+  "symbols": [
+    "INITIATED",
+    "AUTHORIZED",
+    "CAPTURED",
+    "DECLINED",
+    "REFUNDED"
+  ]
+}

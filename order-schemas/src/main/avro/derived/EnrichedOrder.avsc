@@ -1,0 +1,30 @@
+{
+  "type": "record",
+  "name": "EnrichedOrder",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Output of Order KStream joined with Customer KTable.",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    { "name": "customerName", "type": ["null", "string"], "default": null },
+    { "name": "customerTier", "type": ["null", "CustomerTier"], "default": null },
+    { "name": "customerRegion", "type": ["null", "string"], "default": null },
+    { "name": "itemCount", "type": "int" },
+    {
+      "name": "totalAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "currency", "type": "string", "default": "USD" },
+    { "name": "status", "type": "OrderStatus" },
+    { "name": "channel", "type": "OrderChannel" },
+    {
+      "name": "orderTime",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    }
+  ]
+}

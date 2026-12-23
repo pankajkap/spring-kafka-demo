@@ -1,0 +1,12 @@
+{
+  "type": "enum",
+  "name": "CustomerTier",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Loyalty tier of a customer.",
+  "symbols": [
+    "STANDARD",
+    "SILVER",
+    "GOLD",
+    "PLATINUM"
+  ]
+}

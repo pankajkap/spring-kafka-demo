@@ -1,0 +1,38 @@
+{
+  "type": "record",
+  "name": "OrderLineItemEvent",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Flattened line item emitted by flatMapValues on Order.items.",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    { "name": "productId", "type": "string" },
+    { "name": "sku", "type": "string" },
+    { "name": "category", "type": "string" },
+    { "name": "quantity", "type": "int" },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    {
+      "name": "unitPrice",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    {
+      "name": "lineTotal",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "channel", "type": "OrderChannel" },
+    {
+      "name": "orderTime",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    }
+  ]
+}

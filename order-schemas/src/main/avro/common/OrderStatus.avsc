@@ -1,0 +1,14 @@
+{
+  "type": "enum",
+  "name": "OrderStatus",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Lifecycle status of a shopping cart order.",
+  "symbols": [
+    "CREATED",
+    "VALIDATED",
+    "PAID",
+    "SHIPPED",
+    "CANCELLED",
+    "FAILED"
+  ]
+}

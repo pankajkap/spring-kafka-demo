@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "CustomerOrderStats",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Running per-customer aggregation materialized in a KTable state store.",
+  "fields": [
+    { "name": "customerId", "type": "string" },
+    { "name": "orderCount", "type": "long", "default": 0 },
+    { "name": "totalItems", "type": "long", "default": 0 },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    {
+      "name": "totalSpent",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 16,
+        "scale": 2
+      }
+    },
+    { "name": "lastOrderId", "type": ["null", "string"], "default": null },
+    {
+      "name": "lastOrderTime",
+      "type": ["null", { "type": "long", "logicalType": "timestamp-millis" }],
+      "default": null
+    }
+  ]
+}

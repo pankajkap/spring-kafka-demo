@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "Address",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Postal shipping address for an order.",
+  "fields": [
+    { "name": "street", "type": "string" },
+    { "name": "city", "type": "string" },
+    { "name": "state", "type": ["null", "string"], "default": null },
+    { "name": "postalCode", "type": "string" },
+    { "name": "country", "type": "string", "doc": "ISO-3166-1 alpha-2 country code." }
+  ]
+}

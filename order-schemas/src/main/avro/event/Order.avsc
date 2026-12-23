@@ -1,0 +1,30 @@
+{
+  "type": "record",
+  "name": "Order",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Primary shopping cart order event keyed by orderId.",
+  "fields": [
+    { "name": "orderId", "type": "string", "doc": "Unique order identifier (UUID)." },
+    { "name": "customerId", "type": "string", "doc": "Identifier of the customer who placed the order." },
+    { "name": "items", "type": { "type": "array", "items": "OrderItem" }, "doc": "Line items in the cart." },
+    { "name": "status", "type": "OrderStatus" },
+    { "name": "channel", "type": "OrderChannel" },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    {
+      "name": "totalAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "shippingAddress", "type": ["null", "Address"], "default": null },
+    { "name": "promoCode", "type": ["null", "string"], "default": null },
+    {
+      "name": "orderTime",
+      "type": { "type": "long", "logicalType": "timestamp-millis" },
+      "doc": "Event-time timestamp used by KStreams windowing and joins."
+    }
+  ]
+}

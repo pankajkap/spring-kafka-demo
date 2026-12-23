@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "Product",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Product catalog record keyed by productId for KStream-GlobalKTable joins.",
+  "fields": [
+    { "name": "productId", "type": "string" },
+    { "name": "sku", "type": "string" },
+    { "name": "name", "type": "string" },
+    { "name": "category", "type": "string" },
+    { "name": "currency", "type": "string", "default": "USD", "doc": "ISO-4217 currency code." },
+    {
+      "name": "unitPrice",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    },
+    { "name": "inStock", "type": "boolean", "default": true },
+    {
+      "name": "updatedAt",
+      "type": { "type": "long", "logicalType": "timestamp-millis" }
+    }
+  ]
+}

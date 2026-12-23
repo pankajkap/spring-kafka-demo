@@ -1,0 +1,13 @@
+{
+  "type": "enum",
+  "name": "PaymentMethod",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Payment instrument used for an order.",
+  "symbols": [
+    "CARD",
+    "UPI",
+    "BANK_TRANSFER",
+    "WALLET",
+    "COD"
+  ]
+}

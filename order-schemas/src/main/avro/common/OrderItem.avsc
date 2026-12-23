@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "OrderItem",
+  "namespace": "dev.pk.order.avro",
+  "doc": "Single line item inside a shopping cart order.",
+  "fields": [
+    { "name": "productId", "type": "string" },
+    { "name": "sku", "type": "string" },
+    { "name": "category", "type": "string" },
+    { "name": "quantity", "type": "int" },
+    {
+      "name": "unitPrice",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }
+    }
+  ]
+}
