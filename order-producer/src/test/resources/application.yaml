@@ -1,0 +1,38 @@
+spring:
+  kafka:
+    bootstrap-servers: "${spring.embedded.kafka.brokers}"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: "mock://order-producer-test"
+        auto.register.schemas: true
+
+application:
+  kafka:
+    topics:
+      orders: orders
+      payments: payments
+      customers: customers
+      products: products
+  producer:
+    scheduled:
+      enabled: false
+
+management:
+  tracing:
+    sampling:
+      probability: 0.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          enabled: false
+    logging:
+      export:
+        otlp:
+          enabled: false
+  otlp:
+    metrics:
+      export:
+        enabled: false

@@ -1,0 +1,46 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: order-producer
+  kafka:
+    bootstrap-servers: "${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8082}"
+        auto.register.schemas: true
+    template:
+      observation-enabled: true
+
+application:
+  kafka:
+    topics:
+      orders: orders
+      payments: payments
+      customers: customers
+      products: products
+  producer:
+    scheduled:
+      enabled: true
+      interval-ms: 2500
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"
