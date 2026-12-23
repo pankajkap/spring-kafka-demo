@@ -1,0 +1,72 @@
+server:
+  port: 8091
+
+spring:
+  application:
+    name: kstreams-stateless
+  cloud:
+    function:
+      definition: filterAndTransformOrders;branchOrders;explodeLineItems
+    stream:
+      bindings:
+        filterAndTransformOrders-in-0:
+          destination: orders
+        filterAndTransformOrders-out-0:
+          destination: orders-valid
+        branchOrders-in-0:
+          destination: orders
+        branchOrders-out-0:
+          destination: orders-high-value
+        branchOrders-out-1:
+          destination: orders-standard
+        branchOrders-out-2:
+          destination: orders-cancelled-or-failed
+        explodeLineItems-in-0:
+          destination: orders
+        explodeLineItems-out-0:
+          destination: order-line-items
+      kafka:
+        streams:
+          binder:
+            brokers: "${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+            application-id: kstreams-stateless
+            deserialization-exception-handler: sendToDlq
+            functions:
+              filterAndTransformOrders:
+                application-id: kstreams-stateless-filter-transform
+              branchOrders:
+                application-id: kstreams-stateless-branch
+              explodeLineItems:
+                application-id: kstreams-stateless-explode-items
+            configuration:
+              schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8082}"
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+          bindings:
+            filterAndTransformOrders-in-0:
+              consumer:
+                dlqName: orders-dlq
+            branchOrders-in-0:
+              consumer:
+                dlqName: orders-dlq
+            explodeLineItems-in-0:
+              consumer:
+                dlqName: orders-dlq
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"
