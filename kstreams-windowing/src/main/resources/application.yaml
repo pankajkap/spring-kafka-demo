@@ -1,0 +1,69 @@
+server:
+  port: 8093
+
+spring:
+  application:
+    name: kstreams-windowing
+  cloud:
+    function:
+      definition: tumblingWindowOrders;hoppingWindowOrders;slidingWindowOrders;sessionWindowOrders
+    stream:
+      bindings:
+        tumblingWindowOrders-in-0:
+          destination: orders
+        tumblingWindowOrders-out-0:
+          destination: orders-window-tumbling
+        hoppingWindowOrders-in-0:
+          destination: orders
+        hoppingWindowOrders-out-0:
+          destination: orders-window-hopping
+        slidingWindowOrders-in-0:
+          destination: orders
+        slidingWindowOrders-out-0:
+          destination: orders-window-sliding
+        sessionWindowOrders-in-0:
+          destination: orders
+        sessionWindowOrders-out-0:
+          destination: orders-window-session
+      kafka:
+        streams:
+          binder:
+            application-id: kstreams-windowing
+            brokers: "${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}"
+            state-store-retry:
+              max-attempts: 3
+              backoff-period: 1000
+            functions:
+              tumblingWindowOrders:
+                application-id: kstreams-windowing-tumbling
+              hoppingWindowOrders:
+                application-id: kstreams-windowing-hopping
+              slidingWindowOrders:
+                application-id: kstreams-windowing-sliding
+              sessionWindowOrders:
+                application-id: kstreams-windowing-session
+            configuration:
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+              default.timestamp.extractor: dev.pk.kstreams.windowing.OrderEventTimestampExtractor
+              schema.registry.url: "${SCHEMA_REGISTRY_URL:http://localhost:8082}"
+              application.server: "${APPLICATION_SERVER:localhost:8093}"
+              commit.interval.ms: 1000
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"
