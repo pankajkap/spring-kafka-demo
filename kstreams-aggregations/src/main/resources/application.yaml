@@ -1,0 +1,65 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: kstreams-aggregations
+  cloud:
+    function:
+      definition: aggregateCustomerOrders;countOrdersByChannel;latestOrderByCustomer
+    stream:
+      bindings:
+        aggregateCustomerOrders-in-0:
+          destination: orders
+        aggregateCustomerOrders-out-0:
+          destination: customer-order-stats
+        countOrdersByChannel-in-0:
+          destination: orders
+        countOrdersByChannel-out-0:
+          destination: orders-by-channel-count
+        latestOrderByCustomer-in-0:
+          destination: orders
+        latestOrderByCustomer-out-0:
+          destination: latest-customer-order
+      kafka:
+        streams:
+          binder:
+            application-id: kstreams-aggregations
+            brokers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+            functions:
+              aggregateCustomerOrders:
+                application-id: kstreams-aggregations-customer-stats
+              countOrdersByChannel:
+                application-id: kstreams-aggregations-channel-count
+              latestOrderByCustomer:
+                application-id: kstreams-aggregations-latest-order
+            stateStoreRetry:
+              maxAttempts: 5
+              backOffInterval: 2000
+            configuration:
+              application.server: ${APPLICATION_SERVER:localhost:8092}
+              schema.registry.url: ${SCHEMA_REGISTRY_URL:http://localhost:8082}
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+          bindings:
+            countOrdersByChannel-out-0:
+              producer:
+                valueSerde: org.apache.kafka.common.serialization.Serdes$LongSerde
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/traces"
+    logging:
+      export:
+        otlp:
+          endpoint: "http://localhost:4318/v1/logs"
+  otlp:
+    metrics:
+      export:
+        url: "http://localhost:4318/v1/metrics"
