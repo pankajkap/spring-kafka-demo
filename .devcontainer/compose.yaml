@@ -50,7 +50,7 @@ services:
       start_period: 15s
 
   lgtm:
-    image: grafana/otel-lgtm:0.42.0
+    image: grafana/otel-lgtm:0.44.0
     hostname: lgtm
     ports:
       - "3000:3000"

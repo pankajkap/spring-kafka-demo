@@ -44,7 +44,7 @@ The `.devcontainer` configuration provisions:
 * **Apache Kafka 4.4.0** (KRaft mode, `kafka:29092` internal / `localhost:9092` host)
 * **Confluent Schema Registry** (`confluentinc/cp-schema-registry:8.4.1-1-ubi9` — REST API on `http://localhost:8082`, with healthcheck)
 * **Kafbat UI** (`ghcr.io/kafbat/kafka-ui:v1.5.1` — Web UI on `http://localhost:8081`, pre-wired to Schema Registry)
-* **Grafana LGTM** (`grafana/otel-lgtm:0.42.0` — Grafana UI on `http://localhost:3000`, OTLP gRPC `4317`, OTLP HTTP `4318`)
+* **Grafana LGTM** (`grafana/otel-lgtm:0.44.0` — Grafana UI on `http://localhost:3000`, OTLP gRPC `4317`, OTLP HTTP `4318`)
 
 ## Build & Run
 
